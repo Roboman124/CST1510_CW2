@@ -1,5 +1,6 @@
 import pandas as pd
 import streamlit as st
+import math
 
 from app_model.db import connect_database
 from app_model.records import add_record, delete_record, get_all_records, get_columns, update_record
@@ -30,6 +31,9 @@ with add_tab:
             else:
                 values[column] = st.text_input(column)
         if st.form_submit_button("Add row"):
+            for column in columns:
+                if is_number[column]:
+                    values[column] = math.ceil(values[column])
             add_record(conn, values)
             st.success("Row added.")
 
